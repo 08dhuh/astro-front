@@ -43,7 +43,7 @@ const HRDiagramPlot = () => {
   useEffect(() => {
     if (selectedCluster) {
       //setB_VOffset(selectedCluster["E(B-V)"] ?? 0);
-      setB_VOffset(selectedCluster["reddening"].toFixed(3) ?? 0);
+      setB_VOffset(selectedCluster["reddening"]?.toFixed(3) ?? 0);
     }
   }, [selectedCluster]);
 
