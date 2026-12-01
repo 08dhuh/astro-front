@@ -6,7 +6,7 @@ The Astro Lab consists of three repos:
 - [astro-backend](https://github.com/08dhuh/astro-backend): the backend API
 - [astro-data](https://github.com/08dhuh/astro-data): the source data and the database build
 
-All three are needed to run the lab. This README aims to guide you through setting them up from scratch. 
+All three are needed to run the lab. This README aims to guide you through setting them up from scratch on your local machine. Deploying them on an external server will require extra steps. 
 
 
 ## Requirements
@@ -87,7 +87,29 @@ Open a second terminal and go to the `astro-lab` folder again. Then:
 ```bash
 cd astro-front
 npm install
-cp .env.example .env.local
+```
+
+Run one of these lines in the same terminal. It creates the `.env.local` file that tells the frontend where the backend is:
+
+MacOS/Linux users:
+```bash
+echo "NEXT_PUBLIC_BACKEND_API_URL=http://127.0.0.1:8000" > .env.local
+```
+
+Windows Users(use PowerShell):
+```bash
+Set-Content .env.local "NEXT_PUBLIC_BACKEND_API_URL=http://127.0.0.1:8000"
+```
+
+If you're having trouble with this step, open Notepad, paste the line below, and save it in the `astro-front` folder as `.env.local`. Make sure the extension is not `.txt`.
+
+```
+NEXT_PUBLIC_BACKEND_API_URL=http://127.0.0.1:8000
+```
+
+Then start the frontend:
+
+```bash
 npm run dev
 ```
 
