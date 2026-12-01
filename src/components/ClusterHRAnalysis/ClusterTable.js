@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import clusters from "@/data/clusters.json";
 import clusterTargets from "@/data/cluster_targets.json";
+import SelectTable from "../common/SelectTable";
 
 export default function ClusterTable({ selectedCluster, setSelectedCluster }) {
   const [isOpen, setIsOpen] = useState(true);
@@ -39,53 +40,15 @@ export default function ClusterTable({ selectedCluster, setSelectedCluster }) {
     return sortConfig.direction === "asc" ? "▲" : "▼";
   };
 
-  const clusterTableHeader = () => {
-    return (
-      <thead>
-        <tr className="bg-gray-700">
-          <th className="border border-gray-300 px-4 py-2">ID</th>
-          <th className="border border-gray-300 px-4 py-2 cursor-pointer"
-            onClick={() => handleSort("name")}>
-            Name {getSortIndicator("name")}
-          </th>
-          <th
-            className="border border-gray-300 px-4 py-2 cursor-pointer"
-            onClick={() => handleSort("star_count")}
-          >
-            Star Count {getSortIndicator("star_count")}
-          </th>
-          <th className="border border-gray-300 px-4 py-2">E(B-V)</th>
-          <th className="border border-gray-300 px-4 py-2">[Fe/H]</th>
-          {/* <th className="border border-gray-300 px-4 py-2">Distance (pc)</th>
-          <th className="border border-gray-300 px-4 py-2">Age (Gyr)</th> */}
-        </tr>
-      </thead>
-    )
-  }
-
-
-  const createClusterTable = clusterGroup => {
-    return clusterGroup.map((cluster, index) => (
-      <tr
-        key={index}
-        className="hover:bg-gray-600 cursor-pointer"
-        onClick={() => setSelectedCluster(cluster)}
-      >
-        <td className="border border-gray-300 px-4 py-2">{cluster.cluster_id}</td>
-        <td className="border border-gray-300 px-4 py-2">{cluster.name}</td>
-        <td className="border border-gray-300 px-4 py-2">{cluster.star_count}</td>
-        <td className="border border-gray-300 px-4 py-2">
-          {cluster["reddening"] != null ? cluster["reddening"].toFixed(3) : "N/A"}
-        </td>
-
-        <td className="border border-gray-300 px-4 py-2">
-          {cluster["fe_h"] != null ? cluster["fe_h"].toFixed(3) : "N/A"}
-        </td>
-        {/* <td className="border border-gray-300 px-4 py-2">{cluster.Dist ?? "N/A"}</td>
-        <td className="border border-gray-300 px-4 py-2">{cluster.Age ?? "N/A"}</td> */}
-      </tr>
-    ));
-  };
+  const columns = [
+    { label: "ID", render: (cluster) => cluster.cluster_id },
+    { label: `Name ${getSortIndicator("name")}`, onClick: () => handleSort("name"), render: (cluster) => cluster.name },
+    { label: `Star Count ${getSortIndicator("star_count")}`, onClick: () => handleSort("star_count"), render: (cluster) => cluster.star_count },
+    { label: "E(B-V)", render: (cluster) => cluster["reddening"] != null ? cluster["reddening"].toFixed(3) : "N/A" },
+    { label: "[Fe/H]", render: (cluster) => cluster["fe_h"] != null ? cluster["fe_h"].toFixed(3) : "N/A" },
+    // { label: "Distance (pc)", render: (cluster) => cluster.Dist ?? "N/A" },
+    // { label: "Age (Gyr)", render: (cluster) => cluster.Age ?? "N/A" },
+  ];
 
   return (
     <div className="overflow-x-auto p-4 relative">
@@ -113,13 +76,11 @@ export default function ClusterTable({ selectedCluster, setSelectedCluster }) {
             </div>
           )}
 
-          <table className="w-full border-collapse border border-gray-300 bg-black text-white">
-            {clusterTableHeader()}
-            <tbody>
-              {createClusterTable(sortedFilteredClusters)}
-            </tbody>
-
-          </table>
+          <SelectTable
+            columns={columns}
+            rows={sortedFilteredClusters}
+            onRowClick={setSelectedCluster}
+          />
         </div>
       )}
     </div>

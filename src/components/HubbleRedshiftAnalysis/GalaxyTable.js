@@ -1,10 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import galaxies from "@/data/galaxy_meta.json";
+import SelectTable from "../common/SelectTable";
 
-export default function GalaxyTable({ setSelectedGalaxy }) {
+export default function GalaxyTable({ galaxies, setSelectedGalaxy }) {
   const [isOpen, setIsOpen] = useState(true);
+  const columns = [
+    { label: "Galaxy ID", render: (galaxy) => galaxy.id },
+    { label: "RA", render: (galaxy) => galaxy.ra },
+    { label: "DEC", render: (galaxy) => galaxy.dec },
+    { label: "Apparent Magnitude (B-band)", render: (galaxy) => galaxy.flux_b },
+  ];
 
   return (
     <div className="overflow-x-auto p-4 relative">
@@ -16,30 +22,11 @@ export default function GalaxyTable({ setSelectedGalaxy }) {
       </button>
 
       {isOpen && (
-        <table className="w-full border-collapse border border-gray-300 bg-black text-white">
-          <thead>
-            <tr className="bg-gray-700">
-              <th className="border border-gray-300 px-4 py-2">Galaxy ID</th>
-              <th className="border border-gray-300 px-4 py-2">RA</th>
-              <th className="border border-gray-300 px-4 py-2">DEC</th>
-              <th className="border border-gray-300 px-4 py-2">Apparent Magnitude (B-band)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {galaxies.map((galaxy, index) => (
-              <tr
-                key={index}
-                className="hover:bg-gray-600 cursor-pointer"
-                onClick={() => setSelectedGalaxy(galaxy)}
-              >
-                <td className="border border-gray-300 px-4 py-2">{galaxy.id}</td>
-                <td className="border border-gray-300 px-4 py-2">{galaxy.ra}</td>
-                <td className="border border-gray-300 px-4 py-2">{galaxy.dec}</td>
-                <td className="border border-gray-300 px-4 py-2">{galaxy.flux_b}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <SelectTable
+          columns={columns}
+          rows={galaxies}
+          onRowClick={setSelectedGalaxy}
+        />
       )}
     </div>
   );

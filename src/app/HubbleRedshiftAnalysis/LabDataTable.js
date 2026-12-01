@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import galaxyMetadata from "@/data/galaxy_meta.json";
+import useGalaxies from "@/hooks/useGalaxies";
 import { createLetterIndexMap, applyFormulas } from "./FormulaEngine";
 
 //Todo
@@ -59,6 +59,7 @@ function isValidNumber(value) {
 
 
 export default function LabDataTable({ rows, setRows }) {
+  const galaxyMetadata = useGalaxies();
   //const [rows, setRows] = useState([Array(columnDefs.length).fill("")]);
   const [formulas, setFormulas] = useState(initialFormulas);
   //const [formulas, setFormulas] = useState(correctFormulas);

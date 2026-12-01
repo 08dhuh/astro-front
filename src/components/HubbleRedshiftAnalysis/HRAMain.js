@@ -4,9 +4,10 @@ import { useState, useEffect } from "react";
 import Spectrometer from "./Spectrometer";
 import GalaxyTable from "./GalaxyTable";
 import { useGlobalTarget } from "@/context/GlobalTargetContext";
-import galaxies from "@/data/galaxy_meta.json";
+import useGalaxies from "@/hooks/useGalaxies";
 
 export default function HRAMain() {
+  const galaxies = useGalaxies();
   const [selectedGalaxy, setSelectedGalaxy] = useState(galaxies[0]);
   const [spectrumData, setSpectrumData] = useState([]);
   const { setTarget } = useGlobalTarget();
@@ -55,7 +56,7 @@ export default function HRAMain() {
         </a>
       </h2>
 
-      <GalaxyTable setSelectedGalaxy={setSelectedGalaxy} />
+      <GalaxyTable galaxies={galaxies} setSelectedGalaxy={setSelectedGalaxy} />
 
       {selectedGalaxy && (
         <div className="mt-6 p-4 border border-gray-300 bg-gray-700 w-full max-w-3xl mx-auto rounded">

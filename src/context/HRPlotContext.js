@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { useGlobalTarget } from "@/context/GlobalTargetContext";
 import { processUBVData } from "@/utils/clusterHRUtils";
 import { fetchClusterUBV } from "@/services/apiBackendService";
-import { fetchIsochroneData } from "@/services/isochronesBackendService";
+import { fetchIsochroneData } from "@/services/apiBackendService";
 import pleiades_uvb from "@/data/pleiades_uvb.json";
 import isochroneSample from "@/data/isochrone_sample.json";
 import references from "@/data/references/hr_cluster.json" assert { type: "json" };
