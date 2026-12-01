@@ -29,11 +29,17 @@ export default function useAladinLite(settings) {
                     fov: settings.fov,
                     cooFrame: settings.cooFrame,
                 });
-                aladinInstance.gotoObject(settings.target);
                 setAladin(aladinInstance);
             });
         }
-    }, [scriptLoaded, settings]);
+    }, [scriptLoaded, settings.survey, settings.fov, settings.cooFrame]);
+
+    useEffect(() => {
+        if (aladin) {
+            aladin.setFoV(settings.fov);
+            aladin.gotoObject(settings.target);
+        }
+    }, [aladin, settings]);
 
     return { aladin };
 }
