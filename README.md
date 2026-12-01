@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This is the web application of the Astro Lab, the Interactive Astro Practical Hub.
 
-## Getting Started
+The Astro Lab consists of three repos:
 
-First, run the development server:
+- astro-front: this repository
+- [astro-backend](https://github.com/08dhuh/astro-backend): the backend API
+- [astro-data](https://github.com/08dhuh/astro-data): the source data and the database build
 
+All three are needed to run the lab. This README aims to guide you through setting them up from scratch. 
+
+
+## Requirements
+
+- [git](https://git-scm.com/downloads)
+- [Python](https://www.python.org/downloads/) >= 3.13
+- [Poetry](https://python-poetry.org/docs/#installation) >= 2.0
+- [Node.js](https://nodejs.org/) >= 22
+
+
+To check installation, run the following commands in your terminal:
+
+MacOS users:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git --version
+python3 --version
+poetry --version
+node --version
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Windows Users(use PowerShell):
+```bash
+git --version
+python --version
+poetry --version
+node --version
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setting up the lab
 
-## Learn More
+### 1. Get the three repos
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+mkdir astro-lab
+cd astro-lab
+git clone https://github.com/08dhuh/astro-data.git
+git clone https://github.com/08dhuh/astro-backend.git
+git clone https://github.com/08dhuh/astro-front.git
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ensure all three folders sit at the same level, with these names:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+astro-lab/
+    astro-data/
+    astro-backend/
+    astro-front/
+```
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2. Build the database
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cd astro-data
+poetry install
+poetry run python init_db.py
+```
+
+If successful, the `Hubble redshift data population successful.` message will appear in your terminal.
+
+
+### 3. Start the backend
+
+```bash
+cd ../astro-backend
+poetry install
+poetry run uvicorn app.main:app
+```
+
+You must leave this terminal open.
+
+
+### 4. Start the frontend
+
+Open a second terminal and go to the `astro-lab` folder again. Then:
+
+```bash
+cd astro-front
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Please check for the `Ready` message in your terminal, and leave this terminal open.
+
+### 5. Open the lab
+
+In your browser, go to the following address:
+
+```
+http://localhost:3000
+```
+
+Select an exercise from the dropdown to get started.
+
+---
+
+## Note
+
+To stop the lab, press `Ctrl + C` in both terminals.
+
+To start it again later, run the following commands in separate terminals:
+
+```bash
+cd astro-lab/astro-backend
+poetry run uvicorn app.main:app
+```
+
+```bash
+cd astro-lab/astro-front
+npm run dev
+```
+
+To update, run `git pull` in each updated folder, then build the database again and restart: 
+
+
+```bash
+cd astro-lab/astro-data
+poetry install
+poetry run python init_db.py --fresh
+```
