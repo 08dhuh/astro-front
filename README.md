@@ -1,6 +1,8 @@
-This is the web application of the Astro Lab, the Interactive Astro Practical Hub.
+# LUMOS
 
-The Astro Lab consists of three repos:
+This is the web application of LUMOS (Lab for University of Melbourne Observational Simulations), a hub for undergraduate astronomy lab practicals.
+
+LUMOS consists of three repos:
 
 - astro-front: this repository
 - [astro-backend](https://github.com/08dhuh/astro-backend): the backend API
