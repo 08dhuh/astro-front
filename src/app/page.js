@@ -4,7 +4,7 @@ import AladinViewer from "@/components/AladinViewer";
 import HRDiagramMain from "@/components/ClusterHRAnalysis/HRDiagramMain";
 import HRAMain from "@/components/HubbleRedshiftAnalysis/HRAMain";
 import { HRPlotProvider } from "@/context/HRPlotContext";
-
+import ThemeToggle from "@/components/common/ThemeToggle";
 
 const exercises = [
   { label: "Select Exercise...", value: "" },
@@ -72,10 +72,11 @@ export default function Home() {
   };
   return (
     <>
+      <ThemeToggle />
       <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
         <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
           <div className="flex flex-col gap-2 items-center sm:items-start">
-            <h1 className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold text-2xl">
+            <h1 className="font-semibold text-2xl">
               LUMOS
             </h1>
             <p className="text-sm text-center sm:text-left max-w-prose font-[family-name:var(--font-geist-mono)]">
@@ -128,7 +129,7 @@ export default function Home() {
         </main>
         <footer className="row-start-3 flex flex-col items-center justify-center text-xs text-center text-gray-500 dark:text-gray-400 gap-2 px-4">
           <p className="max-w-prose">
-            <strong>LUMOS</strong> was developed by Doran Huh, Clare Kenyon, and Rachel Webster, supported by a University of Melbourne Learning and Teaching Initiative (LTI) grant. 
+            <strong>LUMOS</strong> was developed by Doran Huh, Clare Kenyon, and Rachel Webster, supported by a University of Melbourne Learning and Teaching Initiative (LTI) grant.
             <br />
             Inspired by the classic Project CLEA / VIREO astronomy lab exercises.
           </p>
