@@ -153,3 +153,7 @@ cd astro-lab/astro-data
 poetry install
 poetry run python init_db.py --fresh
 ```
+
+## Credits
+
+LUMOS was developed by Doran Huh, Clare Kenyon, and Rachel Webster,, supported by a University of Melbourne Learning and Teaching Initiative (LTI) grant. Inspired by the classic Project CLEA / VIREO astronomy lab exercises.
