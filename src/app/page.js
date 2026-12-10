@@ -41,8 +41,8 @@ export default function Home() {
         window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      
-      const OFFSET = 16; 
+
+      const OFFSET = 16;
       const y = el.getBoundingClientRect().top + window.scrollY - OFFSET;
 
       window.scrollTo({ top: y, behavior: prefersReduced ? "auto" : "smooth" });
@@ -74,11 +74,16 @@ export default function Home() {
     <>
       <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
         <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-          <h1 className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold text-2xl">
-            Interactive Astro Practical Hub
-          </h1>
+          <div className="flex flex-col gap-2 items-center sm:items-start">
+            <h1 className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold text-2xl">
+              LUMOS
+            </h1>
+            <p className="text-sm text-center sm:text-left max-w-prose font-[family-name:var(--font-geist-mono)]">
+              Lab for University of Melbourne Observational Simulations
+            </p>
+          </div>
           <p className="text-sm text-center sm:text-left max-w-prose font-[family-name:var(--font-geist-mono)]">
-            Welcome to the Astro Practical App! <br />This tool guides you through astronomy lab exercises.
+            Welcome to LUMOS, the Astronomy Undergraduate Practical Hub. <br />This tool guides you through astronomy lab exercises.
           </p>
           <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
             <li className="mb-2">
@@ -122,12 +127,21 @@ export default function Home() {
 
         </main>
         <footer className="row-start-3 flex flex-col items-center justify-center text-xs text-center text-gray-500 dark:text-gray-400 gap-2 px-4">
+          <p className="max-w-prose">
+            <strong>LUMOS</strong> was developed by Doran Huh, Clare Kenyon, and Rachel Webster, supported by a University of Melbourne Learning and Teaching Initiative (LTI) grant. 
+            <br />
+            Inspired by the classic Project CLEA / VIREO astronomy lab exercises.
+          </p>
+          <p>
+            Source code:{" "}
+            <a className="underline" href="https://github.com/08dhuh/astro-front">astro-front</a>,{" "}
+            <a className="underline" href="https://github.com/08dhuh/astro-backend">astro-backend</a>,{" "}
+            <a className="underline" href="https://github.com/08dhuh/astro-data">astro-data</a>
+          </p>
           <p>
             This tool is currently in <strong>beta</strong>. Functionality and content may change.
           </p>
-          <p>
-            If you encounter issues or have feedback, please contact your tutor or lab demonstrator.
-          </p>
+
         </footer>
 
         {showScroll && (
