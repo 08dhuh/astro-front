@@ -1,6 +1,5 @@
 import { useState, useMemo } from "react";
 import clusters from "@/data/clusters.json";
-import clusterTargets from "@/data/cluster_targets.json";
 import SelectTable from "../common/SelectTable";
 
 export default function ClusterTable({ selectedCluster, setSelectedCluster }) {

@@ -259,7 +259,7 @@ const HRDiagramPlot = () => {
             />
             <div className="text-sm mt-1">
               Value: <strong>{plotSettings.logAge.toFixed(2)}</strong>
-              
+
               &nbsp;<strong>( ≈ {(Math.pow(10, plotSettings.logAge) / Math.pow(10, 9)).toFixed(2)} Gyr)</strong>
             </div>
           </div>
@@ -362,6 +362,7 @@ const HRDiagramPlot = () => {
                 name={clusterDataLabel(selectedCluster)}
                 data={shiftedCluster}
                 strokeWidth={1}
+                isAnimationActive={false}
                 fill={colourScheme.clusters}
                 shape={(props) => (
                   <circle
@@ -377,6 +378,7 @@ const HRDiagramPlot = () => {
               {isShowingZAMS && (
                 <Line
                   name="ZAMS"
+                  isAnimationActive={false}
                   type="monotone"
                   dataKey="Mv"
                   data={shiftedZams}
@@ -389,6 +391,7 @@ const HRDiagramPlot = () => {
               {isShowingIsochrones && (
                 <Line
                   name="Isochrones"
+                  isAnimationActive={false}
                   type="monotone"
                   dataKey="Mv"
                   data={shiftedIsochrone}
